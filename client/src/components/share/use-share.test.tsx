@@ -1,4 +1,4 @@
-import { renderHook } from '@testing-library/react-hooks';
+import { renderHook } from '@testing-library/react';
 import { useTranslation } from 'react-i18next';
 import { describe, test, expect } from 'vitest';
 import {
@@ -42,6 +42,10 @@ describe('useShare', () => {
 
     expect(shareResult.current.threadsURL).toBe(
       `https://${threadsData.domain}/${threadsData.action}?original_referer=${threadsData.developerDomainURL}&text=${tweetMessage}${nextLine}&url=${redirectFreeCodeCampLearnURL}`
+    );
+
+    expect(shareResult.current.facebookUrl).toBe(
+      `https://www.facebook.com/sharer/sharer.php?u=${redirectFreeCodeCampLearnURL}&hashtag=${hastag}freecodecamp`
     );
   });
 });
